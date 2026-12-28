@@ -843,16 +843,24 @@
                     </span>
                     <span class="check-price">$115 USD</span>
                 </div>
-                <div class="check-desc" data-i18n="desc_combo_pub">Portada completa (eBook + Impreso con lomo) + Maquetación interior eBook (EPUB) e Impreso (PDF KDP).</div>
+                <div class="check-desc" data-i18n="desc_combo_pub">Portada completa básica (eBook + Impreso con lomo) + Maquetación interior de texto fluido (EPUB + PDF KDP hasta 60.000 pal.).</div>
             </div>
         </label>
 
         <div id="grupo-individuales">
             <label class="field-label" for="tipo-portada" data-i18n="label_portada">Diseño de Portada (opcional)</label>
             <select id="tipo-portada">
-                <option value="0" data-i18n="opt_port_none">— Sin portada —</option>
-                <option value="35" data-i18n="opt_port_ebook">Portada eBook (KDP / Wattpad / Booknet) — $35 USD</option>
-                <option value="55" data-i18n="opt_port_full">Portada Completa (eBook + Impreso KDP con lomo) — $55 USD</option>
+                <option value="none" data-i18n="opt_port_none">— Sin portada —</option>
+                <optgroup id="grp-premades" label="PREMADES (Diseños listos)">
+                    <option value="prem_ebook" data-i18n="opt_prem_ebook">Portada eBook Premade — $15 USD</option>
+                    <option value="prem_full" data-i18n="opt_prem_full">Cubierta Completa Premade (eBook + Impreso) — $30 USD</option>
+                </optgroup>
+                <optgroup id="grp-custom" label="PERSONALIZADO (Desde cero)">
+                    <option value="cust_ebook_base" data-i18n="opt_port_ebook">Portada eBook Personalizada (Básica / Tipográfica) — $35 USD</option>
+                    <option value="cust_ebook_art" data-i18n="opt_port_ebook_art">Portada eBook Ilustrada / Fotomanipulación — $55 USD</option>
+                    <option value="cust_full_base" data-i18n="opt_port_full">Cubierta Completa Personalizada (Básica + lomo) — $55 USD</option>
+                    <option value="cust_full_art" data-i18n="opt_port_full_art">Cubierta Completa Ilustrada / Fotomanipulación — $75 USD</option>
+                </optgroup>
             </select>
 
             <label class="check-card" id="card-maq-ebook" for="check-maq-ebook">
@@ -860,9 +868,9 @@
                 <div class="check-content">
                     <div class="check-title-row">
                         <span class="check-title" data-i18n="label_maq_ebook">Maquetación Interior eBook (EPUB/KDP)</span>
-                        <span class="check-price">$30 USD</span>
+                        <span class="check-price" id="price-maq-ebook">$30 USD</span>
                     </div>
-                    <div class="check-desc" data-i18n="desc_maq_limit">Hasta 60.000 palabras (+$5 USD por cada 20.000 palabras adicionales).</div>
+                    <div class="check-desc" data-i18n="desc_maq_limit">Texto fluido: márgenes, jerarquía de capítulos e índice navegable. Hasta 60.000 pal. (+$5 c/20k extra).</div>
                 </div>
             </label>
 
@@ -871,17 +879,54 @@
                 <div class="check-content">
                     <div class="check-title-row">
                         <span class="check-title" data-i18n="label_maq_print">Maquetación Interior Impreso (PDF KDP)</span>
-                        <span class="check-price">$45 USD</span>
+                        <span class="check-price" id="price-maq-print">$45 USD</span>
                     </div>
-                    <div class="check-desc" data-i18n="desc_maq_print">Márgenes con medianil, encabezados y paginación alterna. Hasta 60.000 pal. (+$5 c/20k extra).</div>
+                    <div class="check-desc" data-i18n="desc_maq_print">Texto fluido: márgenes con medianil, encabezados y paginación alterna. Hasta 60.000 pal. (+$5 c/20k extra).</div>
                 </div>
             </label>
         </div>
 
-        <div id="bloque-palabras-maq" class="hidden">
+        <!-- ESTILO / COMPLEJIDAD DE MAQUETACIÓN -->
+        <div id="bloque-estilo-maq" class="hidden" style="margin-top: 12px;">
+            <label class="field-label" for="estilo-maquetacion" data-i18n="label_estilo_maq">Nivel / Estilo de maquetación</label>
+            <select id="estilo-maquetacion">
+                <option value="fluido" data-i18n="opt_maq_fluido">Novela (Texto fluido, sin imágenes) — Tarifa base</option>
+                <option value="decorado" data-i18n="opt_maq_decorado">Novela decorada (capitulares, ornamentos y separadores) — +$15 USD / formato</option>
+                <option value="imagenes" data-i18n="opt_maq_imagenes">Con imágenes, gráficos, tablas o diseño visual — $1,00 USD / página</option>
+            </select>
+            <div id="nota-estilo-maq" class="note"></div>
+        </div>
+
+        <div id="bloque-palabras-maq" class="hidden" style="margin-top: 10px;">
             <label class="field-label" for="palabras-maq" data-i18n="label_palabras_maq">Extensión para maquetación (palabras)</label>
             <input type="number" id="palabras-maq" min="1000" step="1000" placeholder="Ej: 50000 (hasta 60.000 incluido)">
             <div class="note" data-i18n="note_palabras_maq">Incluido hasta 60.000 palabras. Si supera ese límite, se suma $5 USD por cada bloque adicional de 20.000 palabras por formato.</div>
+        </div>
+
+        <div id="bloque-paginas-maq" class="hidden" style="margin-top: 10px;">
+            <label class="field-label" for="paginas-maq" data-i18n="label_paginas_maq">Nº aproximado de páginas (maquetación visual / con imágenes)</label>
+            <input type="number" id="paginas-maq" min="1" step="1" placeholder="Ej: 120">
+            <div class="note" data-i18n="note_paginas_maq">Ideal para libros con varias imágenes, gráficos, tablas, diarios, agendas o cuadernos ($1,00 USD por página).</div>
+        </div>
+
+        <!-- EXTRAS DE PORTADA (restaurados de la versión anterior) -->
+        <div id="bloque-extras-portada" class="hidden" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(212, 175, 55, 0.22);">
+            <label class="check-card" id="card-pack-promo" for="check-pack-promo">
+                <input type="checkbox" id="check-pack-promo">
+                <div class="check-content">
+                    <div class="check-title-row">
+                        <span class="check-title" data-i18n="label_pack_promo">Pack Promocional (Mockup 3D + 2 banners para redes)</span>
+                        <span class="check-price">+$20 USD</span>
+                    </div>
+                    <div class="check-desc" data-i18n="desc_pack_promo">Material visual listo para promocionar el lanzamiento en Instagram y Facebook.</div>
+                </div>
+            </label>
+
+            <div style="margin-top: 10px;">
+                <label class="field-label" for="cambios-extra" data-i18n="label_cambios_extra">Cambios adicionales complejos tras aprobación (opcional)</label>
+                <input type="number" id="cambios-extra" value="0" min="0" step="1" placeholder="0">
+                <div class="note" data-i18n="note_cambios_extra">Cada cambio complejo adicional tras la aprobación final: +$3 USD.</div>
+            </div>
         </div>
     </section>
 
@@ -1011,7 +1056,37 @@
             wa_total: "\n💰 *Presupuesto estimado:* ",
             wa_pay_int: "\n🌍 *Método de pago:* Internacional (PayPal / Binance / Airtm)\n",
             wa_pay_nac: "\n💵 *Método de pago:* Venezuela (Bolívares · Tasa BCV: ",
-            wa_footer: "\n¿Podríamos coordinar los detalles del proyecto? ¡Muchas gracias!"
+            wa_footer: "\n¿Podríamos coordinar los detalles del proyecto? ¡Muchas gracias!",
+            grp_premades: "PREMADES (Diseños listos)",
+            grp_custom: "PERSONALIZADO (Desde cero)",
+            opt_prem_ebook: "Portada eBook Premade — $15 USD",
+            opt_prem_full: "Cubierta Completa Premade (eBook + Impreso) — $30 USD",
+            opt_port_ebook_art: "Portada eBook Ilustrada / Fotomanipulación — $55 USD",
+            opt_port_full_art: "Cubierta Completa Ilustrada / Fotomanipulación — $75 USD",
+            label_estilo_maq: "Nivel / Estilo de maquetación",
+            opt_maq_fluido: "Novela (Texto fluido, sin imágenes) — Tarifa base",
+            opt_maq_decorado: "Novela decorada (capitulares, ornamentos y separadores) — +$15 USD / formato",
+            opt_maq_imagenes: "Con imágenes, gráficos, tablas o diseño visual — $1,00 USD / página",
+            note_maq_fluido: "Texto corrido sin imágenes ni tablas complejas. Incluye jerarquía de títulos, índice navegable (eBook) o márgenes y paginación (impreso).",
+            note_maq_decorado: "Añade capitulares decorativas, ornamentos de capítulo y separadores gráficos personalizados (+$15 USD por formato).",
+            note_maq_imagenes: "Pensado para libros con varias imágenes, gráficos, tablas, agendas o diarios. El costo final se calcula por página ($1,00 USD / pág.) y puede requerir revisión previa.",
+            label_paginas_maq: "Nº aproximado de páginas (maquetación visual / con imágenes)",
+            note_paginas_maq: "Ideal para libros con varias imágenes, gráficos, tablas, diarios, agendas o cuadernos ($1,00 USD por página).",
+            ph_paginas_maq: "Ej: 120",
+            label_pack_promo: "Pack Promocional (Mockup 3D + 2 banners para redes)",
+            desc_pack_promo: "Material visual listo para promocionar el lanzamiento en Instagram y Facebook.",
+            label_cambios_extra: "Cambios adicionales complejos tras aprobación (opcional)",
+            note_cambios_extra: "Cada cambio complejo adicional tras la aprobación final: +$3 USD.",
+            item_prem_ebook: "Portada eBook Premade",
+            item_prem_full: "Cubierta Completa Premade",
+            item_cust_ebook_art: "Portada eBook Ilustrada / Fotomanipulación",
+            item_cust_full_art: "Cubierta Completa Ilustrada / Fotomanipulación",
+            item_maq_decorado_extra: "Acabado decorado (capitulares y ornamentos)",
+            item_maq_visual: "Maquetación visual / con imágenes",
+            item_pack_promo: "Pack Promocional (Mockup 3D + 2 banners)",
+            item_cambios_extra: "Cambios adicionales complejos",
+            pages_unit: "pág.",
+            err_pages_needed: "Indica el número aproximado de páginas para la maquetación visual o con imágenes.",
         },
         en: {
             page_title: "Editorial Quote Calculator | Línea Dorada",
@@ -1090,7 +1165,37 @@
             wa_total: "\n💰 *Estimated budget:* ",
             wa_pay_int: "\n🌍 *Payment method:* International (PayPal / Binance / Airtm)\n",
             wa_pay_nac: "\n💵 *Payment method:* Venezuela (Bolívares · BCV Rate: ",
-            wa_footer: "\nCould we coordinate the project details? Thank you!"
+            wa_footer: "\nCould we coordinate the project details? Thank you!",
+            grp_premades: "PREMADES (Ready-made designs)",
+            grp_custom: "CUSTOM (From scratch)",
+            opt_prem_ebook: "Premade eBook Cover — $15 USD",
+            opt_prem_full: "Premade Full Wrap (eBook + Print) — $30 USD",
+            opt_port_ebook_art: "Custom eBook Illustrated / Photomanipulation — $55 USD",
+            opt_port_full_art: "Custom Full Wrap Illustrated / Photomanipulation — $75 USD",
+            label_estilo_maq: "Formatting level / style",
+            opt_maq_fluido: "Novel (Flowing text, no images) — Base rate",
+            opt_maq_decorado: "Decorated novel (drop caps, ornaments & breaks) — +$15 USD / format",
+            opt_maq_imagenes: "Images, charts, tables or visual layout — $1.00 USD / page",
+            note_maq_fluido: "Clean flowing prose without images or complex tables. Includes chapter hierarchy, clickable TOC (eBook), or margins & pagination (print).",
+            note_maq_decorado: "Adds decorative drop caps, chapter ornaments, and custom scene breaks (+$15 USD per format).",
+            note_maq_imagenes: "Designed for books with multiple images, charts, tables, planners, or journals. Priced per page ($1.00 USD / page); subject to file review.",
+            label_paginas_maq: "Estimated page count (visual / image-heavy layout)",
+            note_paginas_maq: "Best for books with images, charts, tables, journals, or planners ($1.00 USD per page).",
+            ph_paginas_maq: "E.g.: 120",
+            label_pack_promo: "Promo Pack (3D Mockup + 2 social media banners)",
+            desc_pack_promo: "Ready-to-post launch graphics for Instagram and Facebook.",
+            label_cambios_extra: "Extra complex changes after approval (optional)",
+            note_cambios_extra: "Each extra complex revision after final approval: +$3 USD.",
+            item_prem_ebook: "Premade eBook Cover",
+            item_prem_full: "Premade Full Wrap Cover",
+            item_cust_ebook_art: "Custom eBook Illustrated / Photomanipulation",
+            item_cust_full_art: "Custom Full Wrap Illustrated / Photomanipulation",
+            item_maq_decorado_extra: "Decorated styling (drop caps & ornaments)",
+            item_maq_visual: "Visual / image-heavy formatting",
+            item_pack_promo: "Promo Pack (3D Mockup + 2 banners)",
+            item_cambios_extra: "Extra complex revisions",
+            pages_unit: "pages",
+            err_pages_needed: "Please enter the estimated page count for visual / image-heavy formatting.",
         },
         pt: {
             page_title: "Calculadora Editorial | Línea Dorada",
@@ -1169,7 +1274,37 @@
             wa_total: "\n💰 *Orçamento estimado:* ",
             wa_pay_int: "\n🌍 *Método de pagamento:* Internacional (PayPal / Binance / Airtm)\n",
             wa_pay_nac: "\n💵 *Método de pagamento:* Venezuela (Bolívares · Taxa BCV: ",
-            wa_footer: "\nPoderíamos alinhar os detalhes do projeto? Muito obrigado!"
+            wa_footer: "\nPoderíamos alinhar os detalhes do projeto? Muito obrigado!",
+            grp_premades: "PREMADES (Designs prontos)",
+            grp_custom: "PERSONALIZADO (Do zero)",
+            opt_prem_ebook: "Capa eBook Premade — $15 USD",
+            opt_prem_full: "Capa Completa Premade (eBook + Impresso) — $30 USD",
+            opt_port_ebook_art: "Capa eBook Ilustrada / Fotomanipulação — $55 USD",
+            opt_port_full_art: "Capa Completa Ilustrada / Fotomanipulação — $75 USD",
+            label_estilo_maq: "Nível / Estilo de diagramação",
+            opt_maq_fluido: "Romance (Texto fluido, sem imagens) — Tarifa base",
+            opt_maq_decorado: "Romance decorado (capitulares, ornamentos e divisórias) — +$15 USD / formato",
+            opt_maq_imagenes: "Com imagens, gráficos, tabelas ou layout visual — $1,00 USD / página",
+            note_maq_fluido: "Texto corrido sem imagens ou tabelas complexas. Inclui hierarquia de capítulos, sumário clicável (eBook) ou margens e paginação (impresso).",
+            note_maq_decorado: "Inclui capitulares decorativas, ornamentos de capítulo e divisórias personalizadas (+$15 USD por formato).",
+            note_maq_imagenes: "Ideal para livros com várias imagens, gráficos, tabelas, agendas ou diários. Calculado por página ($1,00 USD / pág.).",
+            label_paginas_maq: "Nº aproximado de páginas (diagramação visual / com imagens)",
+            note_paginas_maq: "Ideal para livros com imagens, gráficos, tabelas, diários ou agendas ($1,00 USD por página).",
+            ph_paginas_maq: "Ex: 120",
+            label_pack_promo: "Pack Promocional (Mockup 3D + 2 banners para redes)",
+            desc_pack_promo: "Material visual pronto para divulgar o lançamento no Instagram e Facebook.",
+            label_cambios_extra: "Alterações complexas extras após aprovação (opcional)",
+            note_cambios_extra: "Cada alteração complexa extra após a aprovação final: +$3 USD.",
+            item_prem_ebook: "Capa eBook Premade",
+            item_prem_full: "Capa Completa Premade",
+            item_cust_ebook_art: "Capa eBook Ilustrada / Fotomanipulação",
+            item_cust_full_art: "Capa Completa Ilustrada / Fotomanipulação",
+            item_maq_decorado_extra: "Acabamento decorado (capitulares e ornamentos)",
+            item_maq_visual: "Diagramação visual / com imagens",
+            item_pack_promo: "Pack Promocional (Mockup 3D + 2 banners)",
+            item_cambios_extra: "Alterações complexas extras",
+            pages_unit: "pág.",
+            err_pages_needed: "Informe o número aproximado de páginas para a diagramação visual ou com imagens.",
         }
     };
 
@@ -1181,8 +1316,21 @@
         combo_pub: 115,
         maq_ebook: 30,
         maq_print: 45,
+        maq_decorado_extra: 15,
+        maq_visual_per_page: 1.0,
         maq_extra_per_20k: 5,
-        maq_base_words: 60000
+        maq_base_words: 60000,
+        portadas: {
+            none: 0,
+            prem_ebook: 15,
+            prem_full: 30,
+            cust_ebook_base: 35,
+            cust_ebook_art: 55,
+            cust_full_base: 55,
+            cust_full_art: 75
+        },
+        pack_promo: 20,
+        cambio_extra: 3
     };
 
     function safeGetStorage(key, fallback) {
@@ -1207,7 +1355,7 @@
     let metodoPago = "internacional";
     let bcvLoaded = false;
     let bcvState = "connecting"; // connecting | live | manual
-    let lastCalculation = { total: 0, items: [], hasTextService: false, textWords: 0 };
+    let lastCalculation = { total: 0, items: [], hasTextService: false, textWords: 0, needsVisualPages: false, visualPages: 0 };
     let toastTimer = null;
 
     // Web Audio API subtle chimes (zero external MP3 dependencies)
@@ -1378,6 +1526,11 @@
 
         document.getElementById("cantidad-palabras").placeholder = dict.ph_palabras;
         document.getElementById("palabras-maq").placeholder = dict.ph_palabras_maq;
+        document.getElementById("paginas-maq").placeholder = dict.ph_paginas_maq;
+        const grpPre = document.getElementById("grp-premades");
+        const grpCust = document.getElementById("grp-custom");
+        if (grpPre) grpPre.label = dict.grp_premades;
+        if (grpCust) grpCust.label = dict.grp_custom;
         document.getElementById("genero-libro").placeholder = dict.ph_genero;
 
         actualizarEstadoBcvUI();
@@ -1420,20 +1573,43 @@
         document.getElementById("card-combo-pub").classList.toggle("selected", comboPub);
         grupoInd.classList.toggle("disabled-group", comboPub);
 
-        const portVal = comboPub ? 0 : (parseFloat(document.getElementById("tipo-portada").value) || 0);
+        const portKey = comboPub ? "none" : document.getElementById("tipo-portada").value;
+        const portPrice = RATES.portadas[portKey] || 0;
         const maqEbook = comboPub ? false : document.getElementById("check-maq-ebook").checked;
         const maqPrint = comboPub ? false : document.getElementById("check-maq-print").checked;
 
         document.getElementById("card-maq-ebook").classList.toggle("selected", maqEbook);
         document.getElementById("card-maq-print").classList.toggle("selected", maqPrint);
 
-        // ¿Requiere saber palabras para maquetación?
-        const needsMaqWords = (comboPub || maqEbook || maqPrint) && !hasTextService;
+        // ¿Incluye portada? -> mostrar extras (Pack Promocional y cambios complejos)
+        const hasCover = comboPub || portPrice > 0;
+        document.getElementById("bloque-extras-portada").classList.toggle("hidden", !hasCover);
+        const wantsPromoPack = hasCover && document.getElementById("check-pack-promo").checked;
+        document.getElementById("card-pack-promo").classList.toggle("selected", wantsPromoPack);
+        const extraChanges = hasCover ? Math.max(0, parseInt(document.getElementById("cambios-extra").value, 10) || 0) : 0;
+
+        // ¿Incluye maquetación? -> mostrar estilo/complejidad
+        const hasMaq = comboPub || maqEbook || maqPrint;
+        document.getElementById("bloque-estilo-maq").classList.toggle("hidden", !hasMaq);
+        const estiloMaq = hasMaq ? document.getElementById("estilo-maquetacion").value : "fluido";
+        const notaEstiloMaq = document.getElementById("nota-estilo-maq");
+        if (hasMaq) {
+            if (estiloMaq === "fluido") notaEstiloMaq.textContent = dict.note_maq_fluido;
+            else if (estiloMaq === "decorado") notaEstiloMaq.textContent = dict.note_maq_decorado;
+            else if (estiloMaq === "imagenes") notaEstiloMaq.textContent = dict.note_maq_imagenes;
+        } else {
+            notaEstiloMaq.textContent = "";
+        }
+
+        const isVisualMaq = hasMaq && estiloMaq === "imagenes";
+        const needsMaqWords = hasMaq && !isVisualMaq && !hasTextService;
         document.getElementById("bloque-palabras-maq").classList.toggle("hidden", !needsMaqWords);
+        document.getElementById("bloque-paginas-maq").classList.toggle("hidden", !isVisualMaq);
 
         const rawMaqWords = hasTextService
             ? rawTextWords
             : Math.max(0, parseInt(document.getElementById("palabras-maq").value, 10) || 0);
+        const rawVisualPages = Math.max(0, parseInt(document.getElementById("paginas-maq").value, 10) || 0);
 
         let total = 0;
         const items = [];
@@ -1503,48 +1679,84 @@
         }
 
         // 2. CÁLCULO DE DISEÑO Y MAQUETACIÓN
-        let formatCountForExtra = 0;
+        let formatCount = 0;
 
         if (comboPub) {
-            total += RATES.combo_pub;
-            items.push({
-                label: dict.item_combo_pub,
-                cost: RATES.combo_pub
-            });
-            formatCountForExtra = 2; // eBook + Impreso
+            formatCount = 2; // eBook + Impreso
+            if (isVisualMaq) {
+                // En combo con libro visual/imágenes, se cobra la portada completa ($55) + maquetación visual por página
+                total += RATES.portadas.cust_full_base;
+                items.push({ label: dict.item_port_full, cost: RATES.portadas.cust_full_base });
+            } else {
+                total += RATES.combo_pub;
+                items.push({ label: dict.item_combo_pub, cost: RATES.combo_pub });
+            }
         } else {
-            if (portVal === 35) {
-                total += 35;
-                items.push({ label: dict.item_port_ebook, cost: 35 });
-            } else if (portVal === 55) {
-                total += 55;
-                items.push({ label: dict.item_port_full, cost: 55 });
+            if (portPrice > 0) {
+                total += portPrice;
+                const portLabels = {
+                    prem_ebook: dict.item_prem_ebook,
+                    prem_full: dict.item_prem_full,
+                    cust_ebook_base: dict.item_port_ebook,
+                    cust_ebook_art: dict.item_cust_ebook_art,
+                    cust_full_base: dict.item_port_full,
+                    cust_full_art: dict.item_cust_full_art
+                };
+                items.push({ label: portLabels[portKey] || dict.item_port_ebook, cost: portPrice });
             }
 
             if (maqEbook) {
-                total += RATES.maq_ebook;
-                items.push({ label: dict.item_maq_ebook, cost: RATES.maq_ebook });
-                formatCountForExtra += 1;
+                formatCount += 1;
+                if (!isVisualMaq) {
+                    total += RATES.maq_ebook;
+                    items.push({ label: dict.item_maq_ebook, cost: RATES.maq_ebook });
+                }
             }
             if (maqPrint) {
-                total += RATES.maq_print;
-                items.push({ label: dict.item_maq_print, cost: RATES.maq_print });
-                formatCountForExtra += 1;
+                formatCount += 1;
+                if (!isVisualMaq) {
+                    total += RATES.maq_print;
+                    items.push({ label: dict.item_maq_print, cost: RATES.maq_print });
+                }
             }
         }
 
-        // Recargo por extensión superior a 60.000 palabras en maquetación (+$5 c/20k extra por formato)
-        if (formatCountForExtra > 0 && rawMaqWords > RATES.maq_base_words) {
-            const extraBlocks = Math.ceil((rawMaqWords - RATES.maq_base_words) / 20000);
-            const extraCost = extraBlocks * RATES.maq_extra_per_20k * formatCountForExtra;
-            total += extraCost;
-            items.push({
-                label: `${dict.item_maq_extra} (${rawMaqWords.toLocaleString(locale)} ${dict.words_unit})`,
-                cost: extraCost
-            });
+        // Recargos / modalidades de maquetación
+        if (hasMaq) {
+            if (estiloMaq === "decorado") {
+                const decCost = RATES.maq_decorado_extra * formatCount;
+                total += decCost;
+                items.push({ label: `${dict.item_maq_decorado_extra} (${formatCount}x)`, cost: decCost });
+            } else if (isVisualMaq && rawVisualPages > 0) {
+                const visualCost = rawVisualPages * RATES.maq_visual_per_page;
+                total += visualCost;
+                items.push({ label: `${dict.item_maq_visual} (${rawVisualPages.toLocaleString(locale)} ${dict.pages_unit})`, cost: visualCost });
+            }
+
+            // Recargo por extensión > 60.000 palabras solo en maquetación de texto (fluida o decorada)
+            if (!isVisualMaq && formatCount > 0 && rawMaqWords > RATES.maq_base_words) {
+                const extraBlocks = Math.ceil((rawMaqWords - RATES.maq_base_words) / 20000);
+                const extraCost = extraBlocks * RATES.maq_extra_per_20k * formatCount;
+                total += extraCost;
+                items.push({
+                    label: `${dict.item_maq_extra} (${rawMaqWords.toLocaleString(locale)} ${dict.words_unit})`,
+                    cost: extraCost
+                });
+            }
         }
 
-        lastCalculation = { total, items, hasTextService, textWords: rawTextWords };
+        // Extras de portada
+        if (wantsPromoPack) {
+            total += RATES.pack_promo;
+            items.push({ label: dict.item_pack_promo, cost: RATES.pack_promo });
+        }
+        if (extraChanges > 0) {
+            const changesCost = extraChanges * RATES.cambio_extra;
+            total += changesCost;
+            items.push({ label: `${dict.item_cambios_extra} (${extraChanges}x)`, cost: changesCost });
+        }
+
+        lastCalculation = { total, items, hasTextService, textWords: rawTextWords, needsVisualPages: isVisualMaq, visualPages: rawVisualPages };
 
         // RENDER DESGLOSE
         const bList = document.getElementById("breakdown-list");
@@ -1608,6 +1820,10 @@
         }
         if (hasTextService && textWords <= 0 && total === 0) {
             showToast(dict.err_words_needed, "error");
+            return null;
+        }
+        if (lastCalculation.needsVisualPages && lastCalculation.visualPages <= 0) {
+            showToast(dict.err_pages_needed, "error");
             return null;
         }
 
@@ -1717,6 +1933,10 @@
         document.getElementById("check-maq-ebook").addEventListener("change", () => { sonidoClick(); calcular(); });
         document.getElementById("check-maq-print").addEventListener("change", () => { sonidoClick(); calcular(); });
         document.getElementById("palabras-maq").addEventListener("input", calcular);
+        document.getElementById("estilo-maquetacion").addEventListener("change", () => { sonidoClick(); calcular(); });
+        document.getElementById("paginas-maq").addEventListener("input", calcular);
+        document.getElementById("check-pack-promo").addEventListener("change", () => { sonidoClick(); calcular(); });
+        document.getElementById("cambios-extra").addEventListener("input", calcular);
 
         document.getElementById("btn-whatsapp").addEventListener("click", enviarWhatsapp);
         document.getElementById("btn-copy").addEventListener("click", copiarResumen);
